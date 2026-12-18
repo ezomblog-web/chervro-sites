@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate Desk | Chervro Global Consult Ltd</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<meta name="theme-color" content="#1E3CB4">
+<link rel="stylesheet" href="/assets/chervro-fonts.css">
+<link rel="stylesheet" href="/assets/chervro-cert.css">
+<style>
+:root{
+  --blue:#1E3CB4; --blue-dark:#14267A; --blue-soft:#EAEEFC;
+  --red:#D42B27; --ink:#0F1733; --slate:#4C566F;
+  --line:#E2E6F0; --bg:#F5F7FC; --ok:#0E7C52; --ok-soft:#E6F6EE;
+  --disp:'Sora',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+
+/* ---- shell ---- */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav{max-width:1420px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.nav img{height:42px;width:auto}
+.nav .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--slate);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+.tabs{display:flex;gap:6px;background:var(--bg);padding:4px;border-radius:999px}
+.tabs button{border:none;background:transparent;font-family:var(--body);font-weight:700;font-size:13.5px;padding:9px 18px;border-radius:999px;cursor:pointer;color:var(--slate)}
+.tabs button.on{background:var(--blue);color:#fff}
+
+.wrap{max-width:1420px;margin:0 auto;padding:22px 20px 60px}
+.view{display:none}
+.view.on{display:block}
+
+/* ---- issue grid ---- */
+.grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
+.grid > *{min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h2{font-family:var(--disp);font-size:17px;margin-bottom:4px}
+.card .sub{color:var(--slate);font-size:13.5px;margin-bottom:18px}
+
+label{display:block;font-weight:700;font-size:12.5px;margin-bottom:6px}
+.f{margin-bottom:14px}
+input[type=text],input[type=date],input[type=email],select,textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;
+  font-family:var(--body);font-size:14.5px;background:var(--bg);color:var(--ink);
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff}
+textarea{min-height:72px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hint{font-size:12px;color:var(--slate);margin-top:5px;line-height:1.45}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border:2px solid var(--blue);border-radius:11px;padding:12px 20px;font-family:var(--body);font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:none;transition:all .18s}
+.btn:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue);color:#fff}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn.red:hover{background:#A81F1C;border-color:#A81F1C}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:9px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btnrow .btn{flex:1;min-width:140px}
+
+.previewhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.certbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;overflow:hidden}
+
+/* ---- records ---- */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar input[type=text]{max-width:320px}
+.count{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin-left:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.id{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+td.acts{white-space:nowrap;text-align:right}
+td.acts .btn{margin-left:6px}
+.pill{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-weight:600}
+.pill.bad{background:#FDECEC;color:#9B2420}
+.empty{text-align:center;padding:50px 20px;color:var(--slate);background:#fff;border:1px solid var(--line);border-radius:14px}
+
+/* ---- modal ---- */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(10,15,30,.6);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.modal.on{display:flex}
+.modal .inner{background:#fff;border-radius:18px;padding:26px;width:100%;max-width:640px;max-height:92vh;overflow:auto}
+.modal h2{font-family:var(--disp);font-size:19px;margin-bottom:4px}
+.modal .sub{color:var(--slate);font-size:13.5px;margin-bottom:18px}
+.modal textarea{min-height:230px;font-family:var(--body);font-size:14px;line-height:1.6}
+.qrprev{display:flex;gap:16px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
+.qrprev img{width:96px;height:96px;flex:none;background:#fff;border-radius:8px}
+.qrprev div{font-size:13px;color:var(--slate);line-height:1.5}
+.qrprev b{color:var(--ink);display:block;margin-bottom:3px;font-size:14px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-weight:600;font-size:14px;z-index:300;transition:transform .28s;box-shadow:0 14px 34px -14px rgba(0,0,0,.5)}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+.warn{background:#FFF8E6;border:1px solid #F2DFA8;border-left:3px solid #D9A520;border-radius:11px;padding:13px 15px;font-size:13.5px;color:#6B5310;margin-bottom:16px;line-height:1.55}
+.warn b{color:#4A3908}
+
+@media(max-width:1080px){ .grid{grid-template-columns:1fr} }
+@media(max-width:620px){
+  .two{grid-template-columns:1fr}
+  .wrap{padding:16px 14px 50px}
+  .card{padding:18px;border-radius:14px}
+  table{display:block;overflow-x:auto}
+  .nav{gap:10px}
+  .tabs{width:100%}
+  .tabs button{flex:1}
+}
+@media print{
+  header,.tabs,.card,.toolbar,.previewhead,.warn{display:none !important}
+  .certbox{border:none;padding:0}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <img src="/assets/chervro-logo.png" alt="Chervro Global Consult Ltd">
+    <span class="tag">Certificate Desk</span>
+    <span class="tag" id="whoami" style="display:none"></span>
+    <div class="tabs">
+      <button type="button" class="on" data-view="issue">Issue</button>
+      <button type="button" data-view="records">Records</button>
+      <button type="button" data-view="account">Account</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= ISSUE ================= -->
+  <section class="view on" id="view-issue">
+    <div class="grid">
+      <div class="card">
+        <h2>New certificate</h2>
+        <p class="sub">Fill the details. The preview updates as you type.</p>
+
+        <div class="f">
+          <label for="fName">Participant name</label>
+          <input id="fName" type="text" placeholder="e.g. John Okafor" autocomplete="off">
+        </div>
+
+        <div class="f">
+          <label for="fEmail">Email address <span style="font-weight:500;color:var(--slate)">(for the congratulation message)</span></label>
+          <input id="fEmail" type="email" placeholder="name@email.com" autocomplete="off">
+        </div>
+
+        <div class="f">
+          <label for="fProg">Programme or course</label>
+          <select id="fProg"></select>
+        </div>
+
+        <div class="f" id="customWrap" style="display:none">
+          <label for="fProgCustom">Programme name</label>
+          <input id="fProgCustom" type="text" placeholder="Type the programme name">
+        </div>
+
+        <div class="two">
+          <div class="f">
+            <label for="fStart">Training starts</label>
+            <input id="fStart" type="date">
+          </div>
+          <div class="f">
+            <label for="fEnd">Training ends</label>
+            <input id="fEnd" type="date">
+          </div>
+        </div>
+
+        <div class="f">
+          <label for="fIssued">Certificate date</label>
+          <input id="fIssued" type="date">
+        </div>
+
+        <div class="f">
+          <label for="fRemarks">Remarks</label>
+          <textarea id="fRemarks" placeholder="e.g. Completed all practical assessments with distinction."></textarea>
+          <div class="hint">Leave blank to omit the line from the certificate.</div>
+        </div>
+
+        <div class="btnrow">
+          <button class="btn" id="issueBtn" type="button">Issue certificate</button>
+          <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+        </div>
+        <div class="hint" style="margin-top:12px">Issuing saves the record on this computer and gives it a certificate number. Go to <b>Publish</b> afterwards to put it live so the QR code resolves.</div>
+      </div>
+
+      <div>
+        <div class="previewhead">
+          <div>
+            <h2 style="font-family:var(--disp);font-size:17px">Preview</h2>
+            <div style="color:var(--slate);font-size:13.5px" id="previewNote">Not yet issued. The number and QR code are samples.</div>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap">
+            <button class="btn sm" id="pdfBtn" type="button">Save as PDF</button>
+          </div>
+        </div>
+        <div class="certbox">
+          <div class="cert-stage" id="stage"><div class="cert-scaler" id="scaler"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RECORDS ================= -->
+  <section class="view" id="view-records">
+    <div class="toolbar">
+      <input id="search" type="text" placeholder="Search name, programme or number">
+      <button class="btn ghost sm" id="importBtn" type="button">Import register</button>
+      <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+      <span class="count" id="recCount"></span>
+    </div>
+    <div id="tableWrap"></div>
+  </section>
+
+  <!-- ================= ACCOUNT ================= -->
+  <section class="view" id="view-account">
+    <div class="card" style="max-width:760px">
+      <h2>How this desk works</h2>
+      <p class="sub">Nothing to upload. Issuing publishes straight away.</p>
+
+      <ol style="padding-left:20px;line-height:1.9;font-size:14.5px;margin-bottom:22px">
+        <li>You fill the form and click <b>Issue certificate</b>.</li>
+        <li>The record is written to the Chervro register on the server immediately.</li>
+        <li>The QR code on that certificate works from that moment on, for anyone, anywhere.</li>
+      </ol>
+
+      <div class="warn">
+        <b>Only signed-in Chervro staff can reach this page.</b> Sign-in is handled by Cloudflare before the page loads. If you are away from the desk, close the tab and your session ends on its own.
+      </div>
+
+      <div class="f">
+        <label>Signed in as</label>
+        <div style="font-family:var(--mono);font-size:14px" id="acctEmail">checking...</div>
+      </div>
+
+      <div class="f">
+        <label>Verification address</label>
+        <div style="font-family:var(--mono);font-size:14px" id="verifyBase"></div>
+      </div>
+
+      <div class="f">
+        <label>Certificates in the register</label>
+        <div style="font-family:var(--mono);font-size:14px" id="acctCount">checking...</div>
+      </div>
+
+      <h2 style="margin-top:26px">Keep your own copy</h2>
+      <p class="sub">The register lives on the server and is backed up by Cloudflare. This downloads a copy for your own files.</p>
+      <div class="btnrow">
+        <button class="btn ghost" id="exportBtn" type="button">Download a copy of the register</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= EMAIL MODAL ================= -->
+<div class="modal" id="mailModal">
+  <div class="inner">
+    <h2>Congratulation message</h2>
+    <p class="sub" id="mailFor"></p>
+
+    <div class="qrprev">
+      <img id="mailQr" alt="QR code for this certificate">
+      <div>
+        <b>QR code for this participant</b>
+        Scanning it opens their verification page. Download it and attach it to the email, or leave it out, since the link below does the same job.
+      </div>
+    </div>
+
+    <div class="f">
+      <label for="mailSubject">Subject</label>
+      <input id="mailSubject" type="text">
+    </div>
+    <div class="f">
+      <label for="mailBody">Message</label>
+      <textarea id="mailBody"></textarea>
+    </div>
+
+    <div class="btnrow">
+      <button class="btn" id="mailOpen" type="button">Open in mail app</button>
+      <button class="btn ghost" id="mailGmail" type="button">Open in Gmail</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" id="mailCopy" type="button">Copy message</button>
+      <button class="btn ghost" id="mailQrDl" type="button">Download QR</button>
+      <button class="btn ghost" id="mailClose" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/assets/lib/qrious.min.js"></script>
+<script src="/assets/chervro-cert.js"></script>
+<script>
+const $ = function(id){ return document.getElementById(id); };
+
+let RECORDS = [];
+let SIGNED_IN = "";
+
+function toast(msg, ms){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(t._t);
+  t._t = setTimeout(function(){ t.classList.remove('on'); }, ms || 3000);
+}
+
+function fail(err){
+  if (err && err.signedOut){
+    toast('Your sign-in expired. Reloading...', 4000);
+    setTimeout(function(){ location.reload(); }, 1500);
+    return;
+  }
+  toast((err && err.message) || 'Something went wrong.', 5000);
+}
+
+/* ---------- load the register ---------- */
+async function refresh(){
+  const body = await certApi('/api/admin/certificates');
+  RECORDS = body.certificates || [];
+  SIGNED_IN = body.signedInAs || '';
+  if (SIGNED_IN){
+    $('whoami').textContent = SIGNED_IN;
+    $('whoami').style.display = '';
+    $('acctEmail').textContent = SIGNED_IN;
+  }
+  $('acctCount').textContent = RECORDS.length + (RECORDS.length === 1 ? ' certificate' : ' certificates');
+  renderTable();
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('on'); });
+    $('view-' + b.dataset.view).classList.add('on');
+    if (b.dataset.view === 'records') renderTable();
+    if (b.dataset.view === 'issue') setTimeout(function(){ certFit($('stage')); }, 30);
+  });
+});
+
+/* ---------- programme list ---------- */
+(function fillProgrammes(){
+  const sel = $('fProg');
+  CHERVRO_CFG.programmes.forEach(function(p){
+    const o = document.createElement('option');
+    o.value = p; o.textContent = p; sel.appendChild(o);
+  });
+  const o = document.createElement('option');
+  o.value = "__other"; o.textContent = "Other (type it in)"; sel.appendChild(o);
+  sel.addEventListener('change', function(){
+    $('customWrap').style.display = sel.value === "__other" ? "block" : "none";
+    draw();
+  });
+})();
+
+/* ---------- live preview ---------- */
+let EDITING_ID = null;   // set when an existing record is open
+let CURRENT = null;
+
+function today(){ return new Date().toISOString().slice(0,10); }
+$('fIssued').value = today();
+
+function formRecord(){
+  const prog = $('fProg').value === "__other" ? $('fProgCustom').value.trim() : $('fProg').value;
+  return {
+    id: EDITING_ID || "CHV-" + new Date().getFullYear() + "-0000-SAMPLE",
+    name: $('fName').value.trim() || "Participant Name",
+    email: $('fEmail').value.trim(),
+    programme: prog || "Programme Name",
+    start: $('fStart').value,
+    end: $('fEnd').value,
+    issued: $('fIssued').value || today(),
+    remarks: $('fRemarks').value.trim(),
+    revoked: CURRENT && CURRENT.revoked ? true : false
+  };
+}
+
+let drawTimer = null;
+function draw(){
+  clearTimeout(drawTimer);
+  drawTimer = setTimeout(function(){
+    CURRENT = formRecord();
+    certRender(CURRENT, $('scaler'));
+    certFit($('stage'));
+  }, 110);
+}
+['fName','fEmail','fProgCustom','fStart','fEnd','fIssued','fRemarks'].forEach(function(id){
+  $(id).addEventListener('input', draw);
+});
+window.addEventListener('resize', function(){ certFit($('stage')); });
+
+/* ---------- issue / save ---------- */
+function payload(){
+  const prog = $('fProg').value === "__other" ? $('fProgCustom').value.trim() : $('fProg').value;
+  return {
+    name: $('fName').value.trim(),
+    email: $('fEmail').value.trim(),
+    programme: prog,
+    start: $('fStart').value,
+    end: $('fEnd').value,
+    issued: $('fIssued').value || today(),
+    remarks: $('fRemarks').value.trim()
+  };
+}
+
+$('issueBtn').addEventListener('click', async function(){
+  const p = payload();
+  if (!p.name){ toast("Enter the participant's name."); $('fName').focus(); return; }
+  if (!p.programme){ toast("Choose or type the programme."); return; }
+  if (!p.end){ toast("Enter the date training ended."); $('fEnd').focus(); return; }
+
+  const btn = this;
+  const label = btn.textContent;
+  btn.disabled = true;
+
+  try{
+    if (EDITING_ID){
+      btn.textContent = 'Saving...';
+      const body = await certApi('/api/admin/certificate/' + encodeURIComponent(EDITING_ID), {
+        method: 'PUT', body: JSON.stringify(p)
+      });
+      const rec = body.certificate;
+      RECORDS = RECORDS.map(function(r){ return r.id === rec.id ? rec : r; });
+      CURRENT = rec;
+      certRender(rec, $('scaler')); certFit($('stage'));
+      $('previewNote').textContent = 'Saved. ' + rec.id + ' is live.';
+      toast('Saved ' + rec.id);
+    } else {
+      btn.textContent = 'Issuing...';
+      const body = await certApi('/api/admin/certificates', {
+        method: 'POST', body: JSON.stringify(p)
+      });
+      const rec = body.certificate;
+      RECORDS.unshift(rec);
+      EDITING_ID = rec.id;
+      CURRENT = rec;
+      certRender(rec, $('scaler')); certFit($('stage'));
+      $('previewNote').textContent = 'Issued as ' + rec.id + '. The QR code works now.';
+      toast('Issued ' + rec.id + '. It is live.');
+      if (rec.email) openMail(rec);
+    }
+    $('acctCount').textContent = RECORDS.length + (RECORDS.length === 1 ? ' certificate' : ' certificates');
+    renderTable();
+  } catch (err){
+    fail(err);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+});
+
+function setIssueMode(editing){
+  EDITING_ID = editing || null;
+  $('issueBtn').textContent = EDITING_ID ? 'Save changes' : 'Issue certificate';
+}
+
+$('clearBtn').addEventListener('click', function(){
+  ['fName','fEmail','fProgCustom','fStart','fEnd','fRemarks'].forEach(function(id){ $(id).value = ""; });
+  $('fIssued').value = today();
+  $('fProg').selectedIndex = 0;
+  $('customWrap').style.display = "none";
+  setIssueMode(null);
+  CURRENT = null;
+  $('previewNote').textContent = "Not yet issued. The number and QR code are samples.";
+  draw();
+});
+
+$('pdfBtn').addEventListener('click', function(){
+  toast('In the dialog choose "Save as PDF" as the destination.', 4000);
+  setTimeout(certPrint, 450);
+});
+
+/* ---------- records ---------- */
+function renderTable(){
+  const q = $('search').value.trim().toLowerCase();
+  const list = RECORDS.filter(function(r){
+    if (!q) return true;
+    return ((r.name || '') + ' ' + (r.programme || '') + ' ' + (r.id || '')).toLowerCase().indexOf(q) !== -1;
+  });
+  $('recCount').textContent = RECORDS.length + (RECORDS.length === 1 ? " certificate" : " certificates");
+
+  const host = $('tableWrap');
+  host.innerHTML = "";
+  if (!list.length){
+    const d = document.createElement('div');
+    d.className = 'empty';
+    d.textContent = RECORDS.length ? "Nothing matches that search." : "No certificates issued yet.";
+    host.appendChild(d);
+    return;
+  }
+
+  const tb = document.createElement('table');
+  const head = document.createElement('tr');
+  ["Number","Participant","Programme","Issued","Status",""].forEach(function(hd){
+    const th = document.createElement('th'); th.textContent = hd; head.appendChild(th);
+  });
+  tb.appendChild(head);
+
+  list.forEach(function(r){
+    const tr = document.createElement('tr');
+    const c1 = document.createElement('td'); c1.className = 'id'; c1.textContent = r.id; tr.appendChild(c1);
+    const c2 = document.createElement('td'); c2.textContent = r.name || ''; tr.appendChild(c2);
+    const c3 = document.createElement('td'); c3.textContent = r.programme || ''; tr.appendChild(c3);
+    const c4 = document.createElement('td'); c4.textContent = certFmtShort(r.issued); tr.appendChild(c4);
+
+    const c5 = document.createElement('td');
+    const pill = document.createElement('span');
+    pill.className = 'pill' + (r.revoked ? ' bad' : '');
+    pill.textContent = r.revoked ? 'Revoked' : 'Valid';
+    c5.appendChild(pill); tr.appendChild(c5);
+
+    const c6 = document.createElement('td'); c6.className = 'acts';
+    c6.appendChild(mkBtn('Open', function(){ openRecord(r); }));
+    c6.appendChild(mkBtn('Email', function(){ openMail(r); }));
+    c6.appendChild(mkBtn(r.revoked ? 'Restore' : 'Revoke', async function(){
+      let reason = '';
+      if (!r.revoked){
+        reason = prompt('Reason for revoking (optional, shown to anyone who scans the code):', '');
+        if (reason === null) return;
+      }
+      try{
+        await certApi('/api/admin/certificate/' + encodeURIComponent(r.id), {
+          method: 'PATCH',
+          body: JSON.stringify({ revoked: !r.revoked, revokedReason: (reason || '').trim() })
+        });
+        r.revoked = !r.revoked;
+        if (r.revoked && reason && reason.trim()) r.revokedReason = reason.trim();
+        else delete r.revokedReason;
+        renderTable();
+        toast(r.revoked ? ('Revoked ' + r.id) : ('Restored ' + r.id));
+      } catch (err){ fail(err); }
+    }));
+    c6.appendChild(mkBtn('Delete', async function(){
+      if (!confirm('Delete ' + r.id + ' from the register?\n\nAnyone scanning that certificate will be told no record exists. To mark it withdrawn instead, use Revoke.')) return;
+      try{
+        await certApi('/api/admin/certificate/' + encodeURIComponent(r.id), { method: 'DELETE' });
+        RECORDS = RECORDS.filter(function(x){ return x.id !== r.id; });
+        if (EDITING_ID === r.id) setIssueMode(null);
+        $('acctCount').textContent = RECORDS.length + (RECORDS.length === 1 ? ' certificate' : ' certificates');
+        renderTable();
+        toast('Deleted ' + r.id);
+      } catch (err){ fail(err); }
+    }, 'red'));
+    tr.appendChild(c6);
+    tb.appendChild(tr);
+  });
+  host.appendChild(tb);
+}
+
+function mkBtn(label, fn, kind){
+  const b = document.createElement('button');
+  b.className = kind === 'red' ? 'btn sm red' : 'btn ghost sm';
+  b.type = 'button';
+  b.textContent = label;
+  b.addEventListener('click', fn);
+  return b;
+}
+$('search').addEventListener('input', renderTable);
+
+function openRecord(r){
+  $('fName').value = r.name || "";
+  $('fEmail').value = r.email || "";
+  const known = CHERVRO_CFG.programmes.indexOf(r.programme) !== -1;
+  $('fProg').value = known ? r.programme : "__other";
+  $('customWrap').style.display = known ? "none" : "block";
+  if (!known) $('fProgCustom').value = r.programme || "";
+  $('fStart').value = r.start || "";
+  $('fEnd').value = r.end || "";
+  $('fIssued').value = r.issued || today();
+  $('fRemarks').value = r.remarks || "";
+  setIssueMode(r.id);
+  CURRENT = r;
+  document.querySelector('.tabs button[data-view=issue]').click();
+  certRender(r, $('scaler'));
+  certFit($('stage'));
+  $('previewNote').textContent = 'Editing ' + r.id + '. Changes save to the live register.';
+}
+
+/* ---------- email ---------- */
+let MAIL_REC = null;
+function mailText(r){
+  const url = certVerifyUrl(r.id);
+  return [
+    "Dear " + (r.name || "") + ",",
+    "",
+    "Congratulations on completing " + r.programme + " with Chervro Global Consult Ltd.",
+    "",
+    "Your certificate has been issued and entered into our register.",
+    "",
+    "Certificate number: " + r.id,
+    "Verify it here: " + url,
+    "",
+    "Anyone can open that link, or scan the QR code printed on your certificate, to confirm the certificate is genuine. Share it with employers and clients as proof of your training.",
+    "",
+    "We wish you well on site.",
+    "",
+    "Chervro Global Consult Ltd",
+    "info@chervro.com  |  +234 815 513 2025"
+  ].join("\n");
+}
+function openMail(r){
+  MAIL_REC = r;
+  $('mailFor').textContent = (r.name || "") + "  \u2022  " + r.id;
+  $('mailSubject').value = "Your Chervro certificate \u2014 " + r.programme;
+  $('mailBody').value = mailText(r);
+  try { $('mailQr').src = certQrDataUrl(certVerifyUrl(r.id), 420); } catch (e) {}
+  $('mailModal').classList.add('on');
+}
+$('mailClose').addEventListener('click', function(){ $('mailModal').classList.remove('on'); });
+$('mailModal').addEventListener('click', function(e){ if (e.target === $('mailModal')) $('mailModal').classList.remove('on'); });
+
+$('mailOpen').addEventListener('click', function(){
+  const to = (MAIL_REC && MAIL_REC.email) || "";
+  const href = "mailto:" + encodeURIComponent(to)
+    + "?subject=" + encodeURIComponent($('mailSubject').value)
+    + "&body=" + encodeURIComponent($('mailBody').value);
+  if (href.length > 1900) toast("Message is long; if the mail app opens blank, use Copy message instead.");
+  window.location.href = href;
+});
+$('mailGmail').addEventListener('click', function(){
+  const to = (MAIL_REC && MAIL_REC.email) || "";
+  window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to)
+    + "&su=" + encodeURIComponent($('mailSubject').value)
+    + "&body=" + encodeURIComponent($('mailBody').value), "_blank", "noopener");
+});
+$('mailCopy').addEventListener('click', async function(){
+  try { await navigator.clipboard.writeText($('mailBody').value); toast("Message copied."); }
+  catch (e) { $('mailBody').select(); document.execCommand('copy'); toast("Message copied."); }
+});
+$('mailQrDl').addEventListener('click', function(){
+  if (!MAIL_REC) return;
+  const a = document.createElement('a');
+  a.href = certQrDataUrl(certVerifyUrl(MAIL_REC.id), 900);
+  a.download = "Chervro-QR-" + (MAIL_REC.name || MAIL_REC.id).replace(/[^A-Za-z0-9]+/g,'-') + ".png";
+  a.click();
+});
+
+/* ---------- backup copy ---------- */
+$('exportBtn').addEventListener('click', function(){
+  const blob = new Blob([JSON.stringify({
+    organisation: "Chervro Global Consult Ltd",
+    downloaded: new Date().toISOString().slice(0,10),
+    certificates: RECORDS
+  }, null, 2)], { type: "application/json" });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = "chervro-certificates-" + new Date().toISOString().slice(0,10) + ".json";
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast("Copy downloaded.");
+});
+
+/* ---------- start ---------- */
+$('verifyBase').textContent = certVerifyUrl("CHV-...");
+setIssueMode(null);
+draw();
+refresh().catch(function(err){
+  fail(err);
+  $('tableWrap').innerHTML = '';
+  const d = document.createElement('div');
+  d.className = 'empty';
+  d.textContent = (err && err.message) || 'The register could not be loaded.';
+  $('tableWrap').appendChild(d);
+});
+</script>
+</body>
+</html>

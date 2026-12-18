@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify a Certificate | Chervro Global Consult Ltd</title>
+<meta name="description" content="Check that a Chervro Global Consult Ltd training certificate is genuine. Enter the certificate number or scan the QR code printed on the certificate.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<meta name="theme-color" content="#1E3CB4">
+<link rel="stylesheet" href="/assets/chervro-fonts.css">
+<link rel="stylesheet" href="/assets/chervro-cert.css">
+<style>
+:root{
+  --blue:#1E3CB4; --blue-dark:#14267A; --blue-soft:#EAEEFC;
+  --red:#D42B27; --ink:#0F1733; --slate:#4C566F;
+  --line:#E2E6F0; --bg:#F5F7FC; --ok:#0E7C52; --ok-soft:#E6F6EE;
+  --disp:'Sora',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav a.brand{display:flex;align-items:center;text-decoration:none}
+.nav img{height:46px;width:auto}
+.nav .back{font-family:var(--disp);font-weight:600;font-size:14px;color:var(--slate);text-decoration:none;white-space:nowrap}
+.nav .back:hover{color:var(--blue)}
+
+.hero{padding:34px 0 10px;text-align:center}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--red);font-weight:600}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(25px,4.6vw,38px);line-height:1.12;letter-spacing:-.015em;margin-top:10px}
+.hero p{color:var(--slate);max-width:60ch;margin:12px auto 0;font-size:15.5px}
+
+/* lookup */
+.lookup{max-width:580px;margin:26px auto 0;display:flex;gap:10px}
+.lookup input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font-family:var(--mono);font-size:15px;background:#fff;color:var(--ink);text-transform:uppercase}
+.lookup input::placeholder{text-transform:none;font-family:var(--body);color:#9AA3B8}
+.lookup input:focus{outline:none;border-color:var(--blue)}
+.lookup button{background:var(--blue);color:#fff;border:none;border-radius:12px;padding:14px 26px;font-family:var(--body);font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;transition:background .2s}
+.lookup button:hover{background:var(--blue-dark)}
+
+/* states */
+.panel{max-width:860px;margin:30px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;text-align:center}
+.panel.hidden{display:none}
+.spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--blue);border-radius:50%;margin:0 auto 14px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.panel h2{font-family:var(--disp);font-size:21px;margin-bottom:8px}
+.panel p{color:var(--slate);font-size:15px;max-width:52ch;margin:0 auto}
+
+.badge{display:inline-flex;align-items:center;gap:9px;background:var(--ok-soft);color:var(--ok);font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:.04em;padding:10px 20px;border-radius:999px;border:1px solid rgba(14,124,82,.22)}
+.badge.bad{background:#FDECEC;color:#9B2420;border-color:#F5C9C7}
+.badge svg{flex:none}
+
+/* record */
+#result.hidden{display:none}
+.rec-head{max-width:860px;margin:28px auto 0;text-align:center}
+.rec-head .name{font-family:var(--disp);font-weight:800;font-size:clamp(22px,4vw,31px);margin-top:14px;line-height:1.2}
+.rec-head .prog{color:var(--blue);font-weight:700;font-size:17px;margin-top:5px}
+
+.facts{max-width:860px;margin:22px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.fact{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:15px 24px;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:none}
+.fact .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);padding-top:3px}
+.fact .v{font-weight:600;font-size:15.5px;word-break:break-word}
+.fact .v.mono{font-family:var(--mono);letter-spacing:.04em}
+
+.actions{max-width:860px;margin:22px auto 0;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--blue);color:#fff;border:2px solid var(--blue);border-radius:999px;padding:13px 26px;font-family:var(--body);font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:all .2s}
+.btn:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue);color:#fff}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+.certbox{margin:34px 0 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;overflow:hidden}
+.certbox .cert-wrap{box-shadow:0 18px 44px -24px rgba(15,23,51,.4)}
+
+.note{max-width:860px;margin:26px auto 0;font-size:13.5px;color:var(--slate);text-align:center;line-height:1.6}
+.note b{color:var(--ink)}
+
+footer{margin-top:56px;background:var(--ink);color:#B9C0D4;padding:26px 0}
+.foot{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px}
+.foot a{color:#B9C0D4}
+
+@media(max-width:620px){
+  .lookup{flex-direction:column}
+  .lookup button{width:100%}
+  .fact{grid-template-columns:1fr;gap:4px;padding:13px 18px}
+  .panel{padding:24px 18px;border-radius:14px}
+  .certbox{padding:10px;border-radius:14px}
+  .btn{width:100%;justify-content:center}
+}
+@media print{
+  header,footer,.hero,.lookup,.actions,.note,.facts,.rec-head,.panel{display:none !important}
+  .certbox{border:none;padding:0;margin:0}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="/"><img src="/assets/chervro-logo.png" alt="Chervro Global Consult Ltd"></a>
+    <a class="back" href="/">Back to main site</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="eyebrow">Certificate Verification</div>
+    <h1>Confirm a Chervro certificate</h1>
+    <p>Every certificate issued by Chervro Global Consult Ltd carries a unique number and a QR code. Enter the number below, or scan the code printed on the certificate, to confirm it is genuine.</p>
+    <form class="lookup" id="lookupForm">
+      <input id="idInput" name="id" type="text" placeholder="Certificate number, e.g. CHV-2026-0001-7K3M" autocomplete="off" spellcheck="false" aria-label="Certificate number">
+      <button type="submit">Verify</button>
+    </form>
+  </section>
+
+  <section class="panel" id="panelLoading">
+    <div class="spin" role="status" aria-label="Checking"></div>
+    <h2>Checking the register</h2>
+    <p>One moment.</p>
+  </section>
+
+  <section class="panel hidden" id="panelIdle">
+    <h2>Enter a certificate number</h2>
+    <p>The number is printed at the foot of the certificate, beside the QR code.</p>
+  </section>
+
+  <section class="panel hidden" id="panelFail">
+    <div class="badge bad">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      No record found
+    </div>
+    <h2 style="margin-top:16px" id="failTitle">This certificate is not in our register</h2>
+    <p id="failMsg">We hold no record for that number. Check it has been typed exactly as printed, including the dashes. If it is correct, contact Chervro Global Consult Ltd before relying on the document.</p>
+    <div class="actions">
+      <a class="btn ghost" href="mailto:info@chervro.com?subject=Certificate%20verification%20query">Email info@chervro.com</a>
+      <a class="btn ghost" href="https://wa.me/2348155132025" target="_blank" rel="noopener">Message on WhatsApp</a>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="rec-head wrap">
+      <div class="badge" id="okBadge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+        <span id="okText">Verified certificate</span>
+      </div>
+      <div class="name" id="recName"></div>
+      <div class="prog" id="recProg"></div>
+    </div>
+
+    <div class="facts wrap" style="padding:0" id="facts"></div>
+
+    <div class="actions">
+      <button class="btn" id="dlBtn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+        Save a copy as PDF
+      </button>
+    </div>
+
+    <p class="note" id="dlHint" style="display:none;margin-top:12px">In the dialog that opens, choose <b>Save as PDF</b> (or <b>Print to PDF</b>) as the destination.</p>
+
+    <div class="wrap">
+      <div class="certbox">
+        <div class="cert-stage" id="stage"><div class="cert-scaler" id="scaler"></div></div>
+      </div>
+    </div>
+
+    <p class="note">This page is the record of issue held by <b>Chervro Global Consult Ltd</b>. A printed or forwarded certificate carries no weight on its own. If the details above do not match the document you were given, treat the document as unverified.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <span>&copy; <span id="yr"></span> Chervro Global Consult Ltd</span>
+    <span><a href="mailto:info@chervro.com">info@chervro.com</a> &nbsp;&middot;&nbsp; <a href="tel:+2348155132025">+234 815 513 2025</a></span>
+  </div>
+</footer>
+
+<script src="/assets/lib/qrious.min.js"></script>
+<script src="/assets/chervro-cert.js"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const $ = function(id){ return document.getElementById(id); };
+const panels = { loading: $('panelLoading'), idle: $('panelIdle'), fail: $('panelFail') };
+const result = $('result');
+
+function show(which){
+  Object.keys(panels).forEach(function(k){ panels[k].classList.toggle('hidden', k !== which); });
+  result.classList.toggle('hidden', which !== 'record');
+}
+
+function currentId(){
+  const q = new URLSearchParams(location.search).get('id');
+  if (q) return q.trim().toUpperCase();
+  if (location.hash.length > 1) return decodeURIComponent(location.hash.slice(1)).trim().toUpperCase();
+  return '';
+}
+
+
+
+function addFact(k, v, mono){
+  if (!v) return;
+  const row = document.createElement('div'); row.className = 'fact';
+  const kk = document.createElement('div'); kk.className = 'k'; kk.textContent = k;
+  const vv = document.createElement('div'); vv.className = 'v' + (mono ? ' mono' : ''); vv.textContent = v;
+  row.appendChild(kk); row.appendChild(vv);
+  $('facts').appendChild(row);
+}
+
+let CURRENT = null;
+
+function paint(rec){
+  CURRENT = rec;
+  $('recName').textContent = rec.name || '';
+  $('recProg').textContent = rec.programme || '';
+
+  const badge = $('okBadge');
+  if (rec.revoked){
+    badge.classList.add('bad');
+    $('okText').textContent = 'Certificate revoked';
+  } else {
+    badge.classList.remove('bad');
+    $('okText').textContent = 'Verified certificate';
+  }
+
+  $('facts').innerHTML = '';
+  addFact('Certificate number', rec.id, true);
+  addFact('Participant', rec.name);
+  addFact('Programme', rec.programme);
+  if (rec.start && rec.end){
+    addFact('Training period', certFmtDate(rec.start) + ' to ' + certFmtDate(rec.end));
+  } else if (rec.end){
+    addFact('Completed', certFmtDate(rec.end));
+  }
+  addFact('Date of issue', certFmtDate(rec.issued));
+  addFact('Remarks', rec.remarks);
+  addFact('Status', rec.revoked ? ('Revoked' + (rec.revokedReason ? ' \u2014 ' + rec.revokedReason : '')) : 'Valid \u2014 issued by Chervro Global Consult Ltd');
+  addFact('Issued by', 'Chervro Global Consult Ltd');
+
+  certRender(rec, $('scaler'));
+  show('record');
+  certFit($('stage'));
+}
+
+async function lookup(id){
+  if (!id){ show('idle'); return; }
+  show('loading');
+  try{
+    const body = await certApi('/api/verify?id=' + encodeURIComponent(id));
+    if (body.found && body.certificate){
+      paint(body.certificate);
+    } else {
+      $('failTitle').textContent = 'This certificate is not in our register';
+      $('failMsg').textContent = 'We hold no record for ' + id + '. Check it has been typed exactly as printed, including the dashes. If it is correct, contact Chervro Global Consult Ltd before relying on the document.';
+      show('fail');
+    }
+  } catch (err){
+    $('failTitle').textContent = 'The register could not be reached';
+    $('failMsg').textContent = 'Something went wrong checking that number. Please try again in a moment, or contact Chervro Global Consult Ltd directly before relying on the document.';
+    show('fail');
+  }
+}
+
+$('lookupForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const v = $('idInput').value.trim().toUpperCase();
+  if (!v) return;
+  history.replaceState(null, '', '?id=' + encodeURIComponent(v));
+  lookup(v);
+});
+
+$('dlBtn').addEventListener('click', function(){
+  $('dlHint').style.display = 'block';
+  setTimeout(certPrint, 450);
+});
+
+window.addEventListener('resize', function(){
+  if (!result.classList.contains('hidden')) certFit($('stage'));
+});
+
+(function init(){
+  const id = currentId();
+  if (id) $('idInput').value = id;
+  lookup(id);
+})();
+</script>
+</body>
+</html>
